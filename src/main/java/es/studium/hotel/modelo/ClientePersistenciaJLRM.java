@@ -77,8 +77,18 @@ public class ClientePersistenciaJLRM {
     }
 
     public static boolean eliminarCliente(int idCliente) {
-
+        String sql = "DELETE FROM clientejlrm WHERE idCliente = ?";
+        try (Connection conexion = ConexionBD.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setInt(1, idCliente);
+            int filasAfectadas = ps.executeUpdate();
+            if (filasAfectadas > 0) {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (SQLException e) {
             return false;
-
+        }
     }
 }
