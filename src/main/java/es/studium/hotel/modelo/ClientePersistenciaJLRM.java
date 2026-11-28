@@ -26,25 +26,26 @@ public class ClientePersistenciaJLRM {
         }
     }
 
-    private static boolean esCampoValido(String campo){
-        if("nombre".equals(campo) || "apellidos".equals(campo) || "email".equals(campo) || "dni".equals(campo) || "clave".equals(campo)){
+    private static boolean esCampoValido(String campo) {
+        if ("nombre".equals(campo) || "apellidos".equals(campo) || "email".equals(campo) || "dni".equals(campo) || "clave".equals(campo)) {
             return true;
         } else {
             return false;
         }
     }
+
     public static String leerCliente(int idCliente, String campo) {
-        if(!esCampoValido(campo)){
+        if (!esCampoValido(campo)) {
             return null;
         }
         String sql = "SELECT " + campo + " FROM clientejlrm WHERE idCliente = ?";
         try (Connection conexion = ConexionBD.obtenerConexion();
-        PreparedStatement ps = conexion.prepareStatement(sql)){
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
             ps.setInt(1, idCliente);
             ps.executeQuery();
 
-            try (ResultSet resultado = ps.getResultSet()){
-                if(resultado.next()){
+            try (ResultSet resultado = ps.getResultSet()) {
+                if (resultado.next()) {
                     return resultado.getString(1);
                 }
             }
@@ -56,13 +57,28 @@ public class ClientePersistenciaJLRM {
     }
 
     public static boolean actualizarCliente(int idCliente, String campo, String nuevoValor) {
-/* Actualiza el valor de la columna "campo" del cliente identificado por "idCliente". Devuelve true si se ha logrado actualizar. */
-        return false;
+        if (!esCampoValido(campo)) {
+            return false;
+        }
+        String sql = "UPDATE clientejlrm SET " + campo + " = ? WHERE idCliente = ?";
+        try (Connection conexion = ConexionBD.obtenerConexion();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setString(1, nuevoValor);
+            ps.setInt(2, idCliente);
+            int filasAfectadas = ps.executeUpdate();
+            if (filasAfectadas > 0) {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (SQLException e) {
+            return false;
+        }
     }
 
     public static boolean eliminarCliente(int idCliente) {
-/* Elimina el cliente identificado por "idCliente". Devuelve true si se ha logrado
-eliminar. */
-        return false;
+
+            return false;
+
     }
 }
