@@ -22,8 +22,17 @@ public class TestHotelJLRM {
         vista.mostrarCliente(clientePrueba);
         clientePrueba.setIdCliente(7);
         vista.mostrarCliente(clientePrueba);
+//Código de prueba
+        //int resultado = ClientePersistenciaJLRM.crearCliente("Prueba", "Java Uno", "java@prueba.com", "11111111A", "clave1");
+        //vista.mostrarMensaje("Resultado de crearCliente: " + resultado);
 
-        int resultado = ClientePersistenciaJLRM.crearCliente("Prueba", "Java Uno", "java@prueba.com", "11111111A", "clave1");
-        vista.mostrarMensaje("Resultado de crearCliente: " + resultado);
+        //vista.mostrarMensaje("nombre -> " + ClientePersistenciaJLRM.esCampoValido("nombre"));
+        //vista.mostrarMensaje("email -> " + ClientePersistenciaJLRM.esCampoValido("email"));
+        //vista.mostrarMensaje("idCliente -> " + ClientePersistenciaJLRM.esCampoValido("idCliente"));
+        //vista.mostrarMensaje("clave -> " + ClientePersistenciaJLRM.esCampoValido(null));
+
+        vista.mostrarMensaje("Nombre del cliente 2: " + ClientePersistenciaJLRM.leerCliente(2, "nombre"));
+        vista.mostrarMensaje("Cliente inexistente: " + ClientePersistenciaJLRM.leerCliente(999, "nombre"));
+        vista.mostrarMensaje("Campo inválido: " + ClientePersistenciaJLRM.leerCliente(2, "telefono"));
     }
 }

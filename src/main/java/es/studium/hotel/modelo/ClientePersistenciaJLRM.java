@@ -14,11 +14,10 @@ public class ClientePersistenciaJLRM {
             ps.setString(4, dni);
             ps.setString(5, clave);
             ps.executeUpdate();
-            ps.getGeneratedKeys();
 
-            try (ResultSet id = ps.getGeneratedKeys()) {
-                if (id.next()) {
-                    return id.getInt(1);
+            try (ResultSet resultado = ps.getGeneratedKeys()) {
+                if (resultado.next()) {
+                    return resultado.getInt(1);
                 }
             }
             return -1;
@@ -27,9 +26,33 @@ public class ClientePersistenciaJLRM {
         }
     }
 
+    private static boolean esCampoValido(String campo){
+        if("nombre".equals(campo) || "apellidos".equals(campo) || "email".equals(campo) || "dni".equals(campo) || "clave".equals(campo)){
+            return true;
+        } else {
+            return false;
+        }
+    }
     public static String leerCliente(int idCliente, String campo) {
-    /* Devuelve el valor de la columna "campo" del cliente identificado por "idCliente" */
-        return null;
+        if(!esCampoValido(campo)){
+            return null;
+        }
+        String sql = "SELECT " + campo + " FROM clientejlrm WHERE idCliente = ?";
+        try (Connection conexion = ConexionBD.obtenerConexion();
+        PreparedStatement ps = conexion.prepareStatement(sql)){
+            ps.setInt(1, idCliente);
+            ps.executeQuery();
+
+            try (ResultSet resultado = ps.getResultSet()){
+                if(resultado.next()){
+                    return resultado.getString(1);
+                }
+            }
+            return null;
+        } catch (SQLException e) {
+            return null;
+        }
+
     }
 
     public static boolean actualizarCliente(int idCliente, String campo, String nuevoValor) {
