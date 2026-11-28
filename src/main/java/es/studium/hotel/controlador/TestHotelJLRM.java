@@ -1,10 +1,12 @@
 package es.studium.hotel.controlador;
 
 import es.studium.hotel.modelo.ClienteJLRM;
+import es.studium.hotel.modelo.ClientePersistenciaJLRM;
 import es.studium.hotel.modelo.ConexionBD;
 import es.studium.hotel.vista.VistaConsola;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
 public class TestHotelJLRM {
@@ -21,11 +23,7 @@ public class TestHotelJLRM {
         clientePrueba.setIdCliente(7);
         vista.mostrarCliente(clientePrueba);
 
-        //Código de prueba que testea la conexión
-        try (Connection conexion = ConexionBD.obtenerConexion()) {
-            vista.mostrarMensaje("Conexión correcta con la base de datos");
-        } catch (SQLException e) {
-            vista.mostrarError("No se pudo conectar: " + e.getMessage());
-        }
+        int resultado = ClientePersistenciaJLRM.crearCliente("Prueba", "Java Uno", "java@prueba.com", "11111111A", "clave1");
+        vista.mostrarMensaje("Resultado de crearCliente: " + resultado);
     }
 }
