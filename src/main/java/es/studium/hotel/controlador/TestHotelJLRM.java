@@ -14,20 +14,17 @@ public class TestHotelJLRM {
     static void main() {
 
         vista.mostrarTitulo("Creación de clientes");
-
         int[] idsCreados = crearClientes();
         int idCliente1 = idsCreados[0];
         int idCliente2 = idsCreados[1];
         int idCliente3 = idsCreados[2];
 
         vista.mostrarTitulo("Clientes guardados en la base de datos");
-
         mostrarClientes(idsCreados);
 
         vista.pausarPrograma();
 
         vista.mostrarTitulo("Actualización de cliente");
-
         String campoActualizar = "email";
         String nuevoEmail = "dulcinea.nuevo@email.com";
         actualizarCampoCliente(idCliente2, campoActualizar, nuevoEmail);
@@ -96,9 +93,12 @@ public class TestHotelJLRM {
      * @return sus ids, en orden
      */
     private static int[] crearClientes() {
-        ClienteJLRM cliente1 = new ClienteJLRM("J. Leo", "Ruiz M.", "leoruizsecond@ggmail.com", "12345678Z", "clave1");
-        ClienteJLRM cliente2 = new ClienteJLRM("Dulcinea", "del Toboso", "dulci.toboso@email.com", "23456789D", "clave2");
-        ClienteJLRM cliente3 = new ClienteJLRM("Alonso", "Quijano", "alonsoquijote@email.com", "34567890V", "clave3");
+        ClienteJLRM cliente1 = new ClienteJLRM("J. Leo", "Ruiz M.", "leoruizsecond@ggmail.com",
+                "12345678Z", "clave1");
+        ClienteJLRM cliente2 = new ClienteJLRM("Dulcinea", "del Toboso", "dulci.toboso@email.com",
+                "23456789D", "clave2");
+        ClienteJLRM cliente3 = new ClienteJLRM("Alonso", "Quijano", "alonsoquijote@email.com",
+                "34567890V", "clave3");
 
         int idCliente1 = registrarCliente(cliente1);
         int idCliente2 = registrarCliente(cliente2);
@@ -111,14 +111,16 @@ public class TestHotelJLRM {
     /** Cambia un campo y muestra su valor antes y después (leído de la BD). */
     private static void actualizarCampoCliente(int idCliente, String campo, String nuevoDato) {
         String nombre = ClientePersistenciaJLRM.leerCliente(idCliente, "nombre");
-        vista.mostrarMensaje("Campo " + campo + " de " + nombre + " antes de actualizar: " + ClientePersistenciaJLRM.leerCliente(idCliente, campo));
+        vista.mostrarMensaje("Campo " + campo + " de " + nombre + " antes de actualizar: "
+                + ClientePersistenciaJLRM.leerCliente(idCliente, campo));
         boolean actualizado = ClientePersistenciaJLRM.actualizarCliente(idCliente, campo, nuevoDato);
         if (actualizado) {
             vista.mostrarMensaje("Cliente con id " + idCliente + " actualizado correctamente");
         } else {
             vista.mostrarError("No se pudo actualizar el cliente con id " + idCliente);
         }
-        vista.mostrarMensaje("Campo " + campo + " de " + nombre + " después de actualizar: " + ClientePersistenciaJLRM.leerCliente(idCliente, campo));
+        vista.mostrarMensaje("Campo " + campo + " de " + nombre + " después de actualizar: "
+                + ClientePersistenciaJLRM.leerCliente(idCliente, campo));
     }
 
     /** Borra el cliente y comprueba en la BD que ya no está. */
@@ -132,11 +134,10 @@ public class TestHotelJLRM {
 
         // Comprobación en la BD
         if (leerClienteDesdeBD(idCliente) == null) {
-            vista.mostrarMensaje("Comprobación: el cliente con id " + idCliente + " ya no existe en la base de datos");
+            vista.mostrarMensaje("Comprobación: el cliente con id " + idCliente
+                    + " ya no existe en la base de datos");
         } else {
             vista.mostrarError("Comprobación: el cliente con id " + idCliente + " sigue existiendo");
         }
-
     }
-
 }
