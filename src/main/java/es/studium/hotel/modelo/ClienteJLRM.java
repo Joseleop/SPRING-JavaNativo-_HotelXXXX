@@ -1,5 +1,6 @@
 package es.studium.hotel.modelo;
 
+/** POJO con los datos de un cliente del hotel. */
 public class ClienteJLRM {
     private int idCliente;
     private String nombre;
@@ -19,6 +20,7 @@ public class ClienteJLRM {
         this.clave = clave;
     }
 
+    /** Cliente nuevo: el id lo pondrá la BD (AUTO_INCREMENT). */
     public ClienteJLRM(String nombre, String apellidos, String email, String dni, String clave){
         this.nombre = nombre;
         this.apellidos = apellidos;
@@ -86,5 +88,4 @@ public class ClienteJLRM {
                 ", clave='" + clave + '\'' +
                 '}';
     }
-
 }

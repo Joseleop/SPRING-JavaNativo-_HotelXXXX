@@ -4,21 +4,13 @@ import es.studium.hotel.modelo.ClienteJLRM;
 import es.studium.hotel.modelo.ClientePersistenciaJLRM;
 import es.studium.hotel.vista.VistaConsola;
 
-/**
- * Clase principal del programa. Hace de controlador en el MVC:
- * pide los datos al modelo (ClientePersistenciaJLRM) y le dice a la vista
- * (VistaConsola) qué tiene que mostrar.
- * Prueba las cuatro operaciones CRUD sobre los clientes del hotel.
- */
+/** Controlador y punto de arranque: prueba el CRUD de clientes paso a paso. */
 public class TestHotelJLRM {
 
-    // Una sola vista para toda la clase: la usan todos los métodos
+    // Una sola vista, compartida por todos los métodos
     static VistaConsola vista = new VistaConsola();
 
-    /**
-     * Punto de arranque del programa. Se lee como un índice:
-     * cada bloque es una etapa de la prueba (crear, leer, actualizar, eliminar).
-     */
+    /** Se lee como un índice: un bloque por etapa. */
     static void main() {
 
         vista.mostrarTitulo("Creación de clientes");
@@ -32,11 +24,15 @@ public class TestHotelJLRM {
 
         mostrarClientes(idsCreados);
 
+        vista.pausarPrograma();
+
         vista.mostrarTitulo("Actualización de cliente");
 
         String campoActualizar = "email";
         String nuevoEmail = "dulcinea.nuevo@email.com";
         actualizarCampoCliente(idCliente2, campoActualizar, nuevoEmail);
+
+        vista.pausarPrograma();
 
         vista.mostrarTitulo("Eliminación de cliente");
         int idClienteAEliminar = idCliente3;
@@ -49,12 +45,7 @@ public class TestHotelJLRM {
         vista.mostrarTitulo("Fin del programa");
     }
 
-    /**
-     * Lee de la base de datos cada cliente de la lista y lo muestra por la vista.
-     * Si alguno no existe, muestra un error en su lugar.
-     *
-     * @param ids los ids de los clientes que se quieren mostrar
-     */
+    /** Lee de la BD y muestra los clientes indicados. */
     private static void mostrarClientes(int[] ids) {
         for (int id : ids) {
             ClienteJLRM clienteLeido = leerClienteDesdeBD(id);
@@ -67,15 +58,12 @@ public class TestHotelJLRM {
     }
 
     /**
-     * Lee de la base de datos todos los campos de un cliente
-     * y los junta en un objeto ClienteJLRM.
-     *
-     * @param idCliente el id del cliente que se quiere leer
-     * @return el cliente leído, o null si no existe o ha habido un error
+     * Junta en un ClienteJLRM todos los campos leídos de la BD.
+     * @return el cliente, o null si no existe
      */
     private static ClienteJLRM leerClienteDesdeBD(int idCliente) {
         String nombre = ClientePersistenciaJLRM.leerCliente(idCliente, "nombre");
-        // Si no hay nombre, el cliente no existe. Salimos del método
+        // Sin nombre = el cliente no existe
         if (nombre == null) {
             return null;
         }
@@ -88,11 +76,9 @@ public class TestHotelJLRM {
     }
 
     /**
-     * Guarda un cliente en la base de datos, y muestra si ha ido bien o mal. Pero en este programa no usamos ese id
-     * para nada, por lo que no lo seteo
-     *
-     * @param cliente el cliente que se quiere guardar (todavía sin id)
-     * @return el id del cliente nuevo, o -1 si no se ha podido guardar
+     * Guarda el cliente en la BD y muestra el resultado.
+     * No se le pone el id al objeto: aquí no se usa.
+     * @return el id nuevo, o -1 si falla
      */
     private static int registrarCliente(ClienteJLRM cliente) {
         int id = ClientePersistenciaJLRM.crearCliente(cliente.getNombre(), cliente.getApellidos(),
@@ -106,9 +92,8 @@ public class TestHotelJLRM {
     }
 
     /**
-     * Crea los tres clientes de prueba y los guarda en la base de datos.
-     *
-     * @return un array con los ids de los tres clientes, en el orden en que se crearon
+     * Crea y guarda los 3 clientes de prueba.
+     * @return sus ids, en orden
      */
     private static int[] crearClientes() {
         ClienteJLRM cliente1 = new ClienteJLRM("J. Leo", "Ruiz M.", "leoruizsecond@ggmail.com", "12345678Z", "clave1");
@@ -123,14 +108,7 @@ public class TestHotelJLRM {
         return idsCreados;
     }
 
-    /**
-     * Cambia un campo de un cliente y muestra su valor antes y después del cambio,
-     * leyéndolo de la base de datos para comprobar que se ha guardado de verdad.
-     *
-     * @param idCliente el id del cliente que se quiere cambiar
-     * @param campo     el nombre de la columna que se quiere cambiar (por ejemplo, "email")
-     * @param nuevoDato el valor nuevo para ese campo
-     */
+    /** Cambia un campo y muestra su valor antes y después (leído de la BD). */
     private static void actualizarCampoCliente(int idCliente, String campo, String nuevoDato) {
         String nombre = ClientePersistenciaJLRM.leerCliente(idCliente, "nombre");
         vista.mostrarMensaje("Campo " + campo + " de " + nombre + " antes de actualizar: " + ClientePersistenciaJLRM.leerCliente(idCliente, campo));
@@ -143,12 +121,7 @@ public class TestHotelJLRM {
         vista.mostrarMensaje("Campo " + campo + " de " + nombre + " después de actualizar: " + ClientePersistenciaJLRM.leerCliente(idCliente, campo));
     }
 
-    /**
-     * Elimina un cliente de la base de datos y después comprueba
-     * que de verdad ya no existe.
-     *
-     * @param idCliente el id del cliente que se quiere eliminar
-     */
+    /** Borra el cliente y comprueba en la BD que ya no está. */
     private static void eliminarClienteYComprobar(int idCliente) {
         boolean eliminado = ClientePersistenciaJLRM.eliminarCliente(idCliente);
         if (eliminado) {
@@ -157,7 +130,7 @@ public class TestHotelJLRM {
             vista.mostrarError("No se pudo eliminar el cliente con id " + idCliente);
         }
 
-        // Comprobación: el cliente eliminado ya no debe existir en la base de datos
+        // Comprobación en la BD
         if (leerClienteDesdeBD(idCliente) == null) {
             vista.mostrarMensaje("Comprobación: el cliente con id " + idCliente + " ya no existe en la base de datos");
         } else {

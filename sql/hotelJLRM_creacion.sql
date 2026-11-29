@@ -1,3 +1,6 @@
+-- Script de creación de la BD hoteljlrm (ejecutar como root)
+-- OJO: borra y recrea la BD y el usuario. Solo para desarrollo.
+
 -- 1. Base de datos
 DROP SCHEMA IF EXISTS hoteljlrm;
 
@@ -30,5 +33,6 @@ GRANT SELECT, INSERT, UPDATE, DELETE
     ON hoteljlrm.*
     TO 'hoteljlrm_user'@'localhost';
 
+-- 4. Comprobación
 SELECT user, host FROM mysql.user WHERE user = 'hoteljlrm_user';
 SHOW GRANTS FOR 'hoteljlrm_user'@'localhost';
